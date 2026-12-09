@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oussama SEDJARI — Portfolio</title>
+<meta name="claude:search" content="Portfolio personnel d'un étudiant en Bachelor Sciences des systèmes numériques, orienté DevOps et Cloud. Une page sombre et animée qui présente le profil, les compétences, les projets, le parcours et les contacts, avec un bouton pour passer du français à l'anglais. Site vitrine, CV en ligne.">
+<meta name="description" content="Portfolio d'Oussama SEDJARI — étudiant en Bachelor Sciences des systèmes numériques, DevOps & Cloud, en recherche d'alternance ou de stage.">
+<meta name="theme-color" content="#080b16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiant, technique, sobre — repris du portfolio de départ (sombre, futuriste).
+   IDEA: le portfolio se comporte comme une console de déploiement : profil = service "en ligne".
+   PICTURE: carte "pipeline" flottante (secrets → tests → image → déploiement) en orbite.
+   COLOUR/TYPE: nuit #080b16, cyan #61e7ed, violet #9b83ff ; Space Grotesk + DM Mono.
+   LAYOUT: héros en deux colonnes, sections pleine largeur, tout s'empile sous 600px. */
+:root{--bg:#080b16;--panel:#101629;--text:#eef2ff;--muted:#9aa6c1;--line:rgba(161,180,255,.16);--cyan:#61e7ed;--violet:#9b83ff;--green:#70f5c5;--mono:"DM Mono",ui-monospace,monospace;--sans:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 15%,rgba(83,80,180,.14),transparent 35%),radial-gradient(ellipse at 5% 65%,rgba(33,171,190,.08),transparent 32%)}
+html[data-lang=fr] [lang=en],html[data-lang=en] [lang=fr]{display:none!important}
+a{color:inherit}.section-shell{width:min(1120px,86%);margin:auto}
+.gradient-text{background:linear-gradient(100deg,var(--cyan),#a9a0ff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--mono);letter-spacing:.06em}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.site-header{height:78px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(8,11,22,.86);backdrop-filter:blur(18px);z-index:10}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 12px var(--mono);letter-spacing:.1em}
+.brand-mark{font:700 25px var(--sans);color:var(--cyan);letter-spacing:-.06em}.brand-mark span{color:var(--violet)}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font:13px var(--mono);color:var(--muted);text-decoration:none;transition:.25s}.nav a:hover{color:var(--cyan)}
+.nav .nav-contact{border:1px solid var(--line);padding:11px 15px;color:var(--text)}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{background:none;border:0;color:var(--muted);font:13px var(--mono);padding:10px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:rgba(97,231,237,.12);color:var(--cyan)}
+.lang button:focus-visible,.menu-toggle:focus-visible,.button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:24px;min-width:44px;min-height:44px}
+.right{display:flex;align-items:center;gap:18px}
+@media(max-width:900px){.nav{gap:16px}}
+@media(max-width:760px){.site-header{height:68px;padding:0 6%}.menu-toggle{display:block}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:#0b1020;padding:22px 7%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open{display:flex}.brand-name{display:none}}
+</style>
+<header class="site-header">
+  <a class="brand" href="#accueil"><span class="brand-mark">OS<span>.</span></span><span class="brand-name">OUSSAMA SEDJARI</span></a>
+  <div class="right">
+    <nav class="nav" id="nav">
+      <a href="#profil"><span lang="fr">Profil</span><span lang="en">About</span></a>
+      <a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+      <a class="nav-contact" href="#contact">Contact ↗</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{min-height:calc(100vh - 78px);position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:30px;padding-top:50px;padding-bottom:90px}
+.hero-grid{position:absolute;inset:0;opacity:.22;pointer-events:none;background-image:linear-gradient(rgba(132,157,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(132,157,220,.08) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,black,transparent 90%)}
+.eyebrow{font:13px var(--mono);color:var(--cyan);display:flex;align-items:center;gap:10px;margin:0}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex:none}
+h1{font-size:clamp(46px,6.6vw,86px);line-height:.98;letter-spacing:-.06em;margin:26px 0 24px;font-weight:600;text-wrap:balance}
+.hero-name{font:500 15px var(--mono);color:var(--muted);margin:30px 0 0}
+.hero-description{max-width:540px;color:var(--muted);font-size:17px;line-height:1.75;margin:0}
+.hero-actions,.contact-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.button{display:inline-flex;align-items:center;gap:16px;text-decoration:none;padding:15px 19px;min-height:48px;font:14px var(--mono);transition:.25s}
+.button-primary{background:linear-gradient(110deg,#5ce1e8,#8e83ff);color:#07101c;box-shadow:0 8px 35px rgba(89,210,231,.14)}
+.button-primary:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(89,210,231,.28)}
+.button-ghost{border:1px solid var(--line);color:var(--text)}.button-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:50px;font:13px var(--mono);color:#8b97b3}
+.hero-meta i{font-style:normal;color:var(--cyan);margin-right:8px}
+.hero-visual{height:500px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid rgba(119,168,255,.2);border-radius:50%}
+.orbit-one{width:390px;height:390px;transform:rotate(-25deg)}.orbit-two{width:490px;height:260px;border-color:rgba(96,229,235,.2);transform:rotate(42deg)}
+.core-card{width:290px;border:1px solid rgba(115,222,239,.45);background:linear-gradient(145deg,rgba(23,36,64,.97),rgba(11,17,34,.97));box-shadow:0 0 80px rgba(76,145,220,.17),inset 0 0 35px rgba(104,131,255,.08);padding:20px;position:relative;z-index:1;transform:rotate(-4deg);animation:float 6s ease-in-out infinite}
+.core-top{display:flex;justify-content:space-between;font:13px var(--mono);color:#8291b2;margin-bottom:16px}
+.live{color:var(--green)}
+.stage{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font:14px var(--mono)}
+.stage b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#07101c;background:var(--green)}
+.stage em{font-style:normal;color:#8291b2;font-size:13px}
+.core-foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font:13px var(--mono);color:var(--cyan);line-height:1.5}
+.float-tag{position:absolute;z-index:2;padding:10px 13px;background:#111a2d;border:1px solid var(--line);font:13px var(--mono);color:#cbd6f2;box-shadow:0 8px 30px #050914}
+.float-tag b{color:var(--cyan);font-weight:400;margin-left:10px}
+.tag-a{top:58px;left:0}.tag-b{right:0;top:150px}.tag-c{bottom:62px;left:6px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(-2deg)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:60px;min-height:auto}.hero-visual{height:450px}}
+@media(max-width:600px){h1{font-size:50px}.hero-description{font-size:16px}.hero-visual{height:400px;transform:scale(.86);margin:-10px -30px 0}.orbit-one{width:300px;height:300px}.orbit-two{width:370px;height:200px}.core-card{width:250px}.tag-a{top:20px}.tag-c{bottom:20px}}
+</style>
+<section class="hero section-shell" id="accueil">
+  <div class="hero-grid"></div>
+  <div class="hero-copy reveal">
+    <p class="eyebrow"><span class="status-dot"></span><span lang="fr">En recherche d'alternance ou de stage · Île-de-France</span><span lang="en">Looking for a work-study position or internship · Paris area</span></p>
+    <p class="hero-name">OUSSAMA SEDJARI</p>
+    <h1 lang="fr">Automatiser.<br><span class="gradient-text">Déployer.</span><br>Sécuriser.</h1>
+    <h1 lang="en">Automate.<br><span class="gradient-text">Deploy.</span><br>Secure.</h1>
+    <p class="hero-description" lang="fr">Étudiant en 3ᵉ année de Bachelor Sciences des systèmes numériques à CCCLX, je construis des chaînes de déploiement fiables : conteneurs, Kubernetes, CI/CD et sécurité du pipeline. Une base de développeur Full Stack, et plus de deux ans de relation client B2B.</p>
+    <p class="hero-description" lang="en">Third-year Bachelor student in Digital Systems Sciences at CCCLX, I build reliable delivery pipelines: containers, Kubernetes, CI/CD and pipeline security. A Full Stack developer background, and over two years of B2B customer experience.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#projets"><span lang="fr">Voir mes projets</span><span lang="en">See my projects</span> ↘</a>
+      <a class="button button-ghost" href="https://github.com/sedjarietudiant-lab/medisud-portail" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="button button-ghost" href="https://www.linkedin.com/in/oussama-sedjari-916925135" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    </div>
+    <div class="hero-meta"><span><i>01</i>DEVOPS & CLOUD</span><span><i>02</i>FULL STACK</span><span><i>03</i>B2B</span></div>
+  </div>
+  <div class="hero-visual reveal" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="core-card">
+      <div class="core-top"><span>CI / medisud-portail</span><span class="live">● main</span></div>
+      <div class="stage"><b>✓</b><span>secrets</span><em>gitleaks</em></div>
+      <div class="stage"><b>✓</b><span>tests</span><em>pytest</em></div>
+      <div class="stage"><b>✓</b><span>image</span><em>trivy</em></div>
+      <div class="stage"><b>✓</b><span lang="fr">déploiement</span><span lang="en">deploy</span><em>k8s</em></div>
+      <div class="core-foot"><span lang="fr">git push → en production<br>en 71 s · 0 erreur</span><span lang="en">git push → in production<br>in 71 s · 0 errors</span></div>
+    </div>
+    <div class="float-tag tag-a">DOCKER <b>01</b></div>
+    <div class="float-tag tag-b">KUBERNETES <b>02</b></div>
+    <div class="float-tag tag-c">GITHUB ACTIONS <b>03</b></div>
+  </div>
+</section>
+
+<style>
+.content-section{padding-top:110px;padding-bottom:30px}
+.section-heading{margin-bottom:44px}
+.section-heading h2,.contact-inner h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;line-height:1.05;margin:16px 0;text-wrap:balance}
+.section-intro{color:var(--muted);max-width:600px;line-height:1.7;font-size:16px;margin:0}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;border-top:1px solid var(--line);padding-top:35px}
+.about-lead p{font-size:24px;line-height:1.5;letter-spacing:-.02em;margin:0}.about-lead strong{color:var(--cyan);font-weight:500}
+.about-detail p{margin:0 0 16px;color:var(--muted);line-height:1.8;font-size:16px}
+.mini-stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:30px}.mini-stats div{display:grid;gap:6px}
+.mini-stats strong{font-size:32px;color:var(--cyan);font-weight:500}.mini-stats span{font:13px var(--mono);color:#8290ad}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:26px}.about-lead p{font-size:21px}}
+</style>
+<section class="section-shell content-section" id="profil">
+  <div class="section-heading reveal">
+    <p class="eyebrow"><span lang="fr">À propos</span><span lang="en">About</span></p>
+    <h2 lang="fr">Du code à la <span class="gradient-text">production.</span></h2>
+    <h2 lang="en">From code to <span class="gradient-text">production.</span></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-lead reveal">
+      <p lang="fr">Titulaire d'une <strong>Licence professionnelle Full Stack & DevOps</strong>, je poursuis aujourd'hui un Bachelor pour me spécialiser dans l'infrastructure, le <strong>DevOps</strong> et le <strong>cloud</strong>.</p>
+      <p lang="en">With a <strong>Full Stack & DevOps professional degree</strong>, I am now completing a Bachelor's to specialise in infrastructure, <strong>DevOps</strong> and the <strong>cloud</strong>.</p>
+    </div>
+    <div class="about-detail reveal">
+      <p lang="fr">Mon parcours mêle une formation scientifique (classes préparatoires, école d'ingénieurs en réseaux et télécoms), le développement web et plus de deux ans de conseil auprès de clients professionnels pour Orange Business. J'aime comprendre un système de bout en bout, l'automatiser et le rendre fiable.</p>
+      <p lang="en">My background combines a scientific education (preparatory classes, engineering school in networks and telecoms), web development and over two years advising business customers for Orange Business. I like to understand a system end to end, automate it and make it reliable.</p>
+      <p lang="fr">Je recherche une <strong>alternance ou un stage en DevOps / Cloud</strong> en Île-de-France, sur site, en hybride ou à distance.</p>
+      <p lang="en">I am looking for a <strong>work-study position or internship in DevOps / Cloud</strong> in the Paris area, on site, hybrid or remote.</p>
+      <div class="mini-stats">
+        <div><strong>3ᵉ</strong><span lang="fr">ANNÉE DE BACHELOR</span><span lang="en">BACHELOR YEAR</span></div>
+        <div><strong>2+</strong><span lang="fr">ANS EN RELATION CLIENT B2B</span><span lang="en">YEARS IN B2B CUSTOMER ROLES</span></div>
+        <div><strong>3</strong><span lang="fr">LANGUES</span><span lang="en">LANGUAGES</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.skill-card{position:relative;padding:26px 20px;background:linear-gradient(145deg,rgba(18,27,48,.9),rgba(10,16,30,.8));border:1px solid var(--line);transition:.3s}
+.skill-card:hover{transform:translateY(-6px);border-color:rgba(97,231,237,.5)}
+.skill-icon{font-size:28px;color:var(--cyan);margin:0 0 20px}
+.skill-card h3{font-size:18px;margin:0 0 10px}
+.skill-card p{font-size:15px;line-height:1.65;color:var(--muted);margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.chips span{padding:6px 9px;border:1px solid rgba(145,164,215,.2);color:#b4c1dc;font:13px var(--mono)}
+.langs{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.langs span{font:14px var(--mono);color:var(--text);border:1px solid var(--line);padding:10px 14px}
+@media(max-width:980px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.skill-grid{grid-template-columns:1fr}}
+</style>
+<section class="section-shell content-section" id="competences">
+  <div class="section-heading reveal">
+    <p class="eyebrow"><span lang="fr">Boîte à outils</span><span lang="en">Toolbox</span></p>
+    <h2 lang="fr">Technologies & <span class="gradient-text">compétences.</span></h2>
+    <h2 lang="en">Technologies & <span class="gradient-text">skills.</span></h2>
+    <p class="section-intro" lang="fr">Les outils que j'ai pratiqués en formation, en stage et sur mes projets.</p>
+    <p class="section-intro" lang="en">The tools I have used in my studies, internship and projects.</p>
+  </div>
+  <div class="skill-grid">
+    <article class="skill-card reveal"><div class="skill-icon">⬡</div><h3>DevOps & conteneurs</h3>
+      <p lang="fr">Conteneuriser, orchestrer et livrer en continu.</p><p lang="en">Containerise, orchestrate and deliver continuously.</p>
+      <div class="chips"><span>Docker</span><span>Docker Compose</span><span>Kubernetes</span><span>Minikube</span><span>GitHub Actions</span><span>CI/CD</span></div></article>
+    <article class="skill-card reveal"><div class="skill-icon">◈</div><h3>DevSecOps</h3>
+      <p lang="fr">Sécuriser la chaîne de livraison, du code à l'image.</p><p lang="en">Secure the delivery chain, from code to image.</p>
+      <div class="chips"><span>gitleaks</span><span>Trivy</span><span>Dependabot</span><span lang="fr">Protection de branche</span><span lang="en">Branch protection</span><span>ghcr.io</span></div></article>
+    <article class="skill-card reveal"><div class="skill-icon">▤</div><h3 lang="fr">Systèmes & réseaux</h3><h3 lang="en">Systems & networks</h3>
+      <p lang="fr">Administrer, rendre disponible et sauvegarder.</p><p lang="en">Administer, keep available and back up.</p>
+      <div class="chips"><span>Linux</span><span>Active Directory</span><span>HAProxy</span><span>PostgreSQL</span><span>VirtualBox</span><span>Bash</span><span>PowerShell</span></div></article>
+    <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3 lang="fr">Développement</h3><h3 lang="en">Development</h3>
+      <p lang="fr">Construire des applications web, du back au front.</p><p lang="en">Build web applications, back end to front end.</p>
+      <div class="chips"><span>React.js</span><span>JavaScript</span><span>Laravel</span><span>PHP</span><span>Java / Spring</span><span>Python</span><span>MySQL</span><span>HTML/CSS</span><span>Git</span></div></article>
+  </div>
+  <div class="langs reveal"><span lang="fr">Arabe</span><span lang="en">Arabic</span><span lang="fr">Français</span><span lang="en">French</span><span lang="fr">Anglais</span><span lang="en">English</span><span>Scrum · Jira · UML</span></div>
+</section>
+
+<style>
+.project-list{border-top:1px solid var(--line)}
+.project-card{display:grid;grid-template-columns:80px minmax(0,1fr) 40px;gap:24px;padding:32px 12px;border-bottom:1px solid var(--line);transition:.25s;text-decoration:none;color:inherit}
+a.project-card:hover{background:rgba(87,112,178,.07);padding-left:22px}
+.project-number{font:14px var(--mono);color:var(--cyan);padding-top:4px}
+.project-type{font:13px var(--mono);color:#8b97b3;letter-spacing:.04em}
+.project-main h3{font-size:26px;letter-spacing:-.03em;margin:10px 0}
+.project-main p{max-width:740px;font-size:16px;line-height:1.7;color:var(--muted);margin:0}
+.results{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:16px;padding:0;list-style:none}
+.results li{font:14px var(--mono);color:var(--text)}.results li b{color:var(--cyan);font-weight:500}
+.project-arrow{font-size:22px;color:var(--cyan);align-self:center}
+@media(max-width:600px){.project-card{grid-template-columns:minmax(0,1fr);gap:8px;padding:26px 0}.project-arrow{display:none}.project-main h3{font-size:22px}}
+</style>
+<section class="section-shell content-section" id="projets">
+  <div class="section-heading reveal">
+    <p class="eyebrow"><span lang="fr">Sélection</span><span lang="en">Selected work</span></p>
+    <h2 lang="fr">Projets & <span class="gradient-text">réalisations.</span></h2>
+    <h2 lang="en">Projects & <span class="gradient-text">work.</span></h2>
+    <p class="section-intro" lang="fr">Des projets menés de bout en bout, avec des résultats mesurés.</p>
+    <p class="section-intro" lang="en">End-to-end projects, with measured results.</p>
+  </div>
+  <div class="project-list">
+    <a class="project-card reveal" href="https://github.com/sedjarietudiant-lab/medisud-portail" target="_blank" rel="noreferrer">
+      <div class="project-number">P.01</div>
+      <div class="project-main">
+        <div class="project-type" lang="fr">BACHELOR · CI/CD & DEVSECOPS · 2026</div><div class="project-type" lang="en">BACHELOR · CI/CD & DEVSECOPS · 2026</div>
+        <h3 lang="fr">Pipeline de livraison du Portail MédiSud</h3><h3 lang="en">MédiSud Portal delivery pipeline</h3>
+        <p lang="fr">Chaîne complète avec GitHub Actions : détection de secrets, tests, construction et analyse de l'image Docker, publication sur ghcr.io, puis déploiement automatique sur Kubernetes par un runner auto-hébergé. Actions épinglées par empreinte, Dependabot, et branche principale protégée.</p>
+        <p lang="en">A full GitHub Actions chain: secret detection, tests, Docker image build and scan, publication to ghcr.io, then automatic deployment to Kubernetes through a self-hosted runner. Actions pinned by digest, Dependabot, and a protected main branch.</p>
+        <ul class="results">
+          <li lang="fr"><b>71 s</b> du push à la production</li><li lang="en"><b>71 s</b> from push to production</li>
+          <li lang="fr"><b>0</b> erreur sur 198 requêtes pendant le déploiement</li><li lang="en"><b>0</b> errors in 198 requests during rollout</li>
+          <li lang="fr">Image <b>1,65 Go → 216 Mo</b></li><li lang="en">Image <b>1.65 GB → 216 MB</b></li>
+        </ul>
+        <div class="chips"><span>GitHub Actions</span><span>Docker</span><span>Kubernetes</span><span>Trivy</span><span>gitleaks</span><span>Dependabot</span></div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </a>
+    <article class="project-card reveal">
+      <div class="project-number">P.02</div>
+      <div class="project-main">
+        <div class="project-type" lang="fr">BACHELOR · INFRASTRUCTURE · 2026</div><div class="project-type" lang="en">BACHELOR · INFRASTRUCTURE · 2026</div>
+        <h3 lang="fr">Infrastructure haute disponibilité MédiSud</h3><h3 lang="en">MédiSud high-availability infrastructure</h3>
+        <p lang="fr">Laboratoire de machines virtuelles : répartition de charge avec HAProxy et bilans de santé, sauvegarde et restauration PostgreSQL, réplication en continu et bascule vers le serveur de secours, puis conteneurisation de l'application avec Docker Compose et orchestration sur Kubernetes (montée en charge, auto-réparation, mise à jour sans coupure).</p>
+        <p lang="en">A virtual-machine lab: load balancing with HAProxy and health checks, PostgreSQL backup and restore, streaming replication and failover to the standby server, then containerising the app with Docker Compose and orchestrating it on Kubernetes (scaling, self-healing, zero-downtime updates).</p>
+        <div class="chips"><span>HAProxy</span><span>PostgreSQL</span><span>VirtualBox</span><span>Docker Compose</span><span>Kubernetes</span><span>Bash</span></div>
+      </div>
+      <div class="project-arrow"></div>
+    </article>
+    <article class="project-card reveal">
+      <div class="project-number">P.03</div>
+      <div class="project-main">
+        <div class="project-type" lang="fr">STAGE · LUCEOM · 2023</div><div class="project-type" lang="en">INTERNSHIP · LUCEOM · 2023</div>
+        <h3 lang="fr">Site d'un courtier en assurance</h3><h3 lang="en">Insurance broker website</h3>
+        <p lang="fr">Conception et développement d'un site présentant les produits d'assurance d'un courtier : parcours de souscription par étapes, espace client, pages entreprise. Back-end Laravel et MySQL, interface React.</p>
+        <p lang="en">Designed and built a website showcasing an insurance broker's products: step-by-step subscription journeys, customer area and business pages. Laravel and MySQL back end, React front end.</p>
+        <div class="chips"><span>React.js</span><span>Redux</span><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Git</span></div>
+      </div>
+      <div class="project-arrow"></div>
+    </article>
+    <article class="project-card reveal">
+      <div class="project-number">P.04</div>
+      <div class="project-main">
+        <div class="project-type" lang="fr">BACHELOR · ADMINISTRATION SYSTÈMES · 2026</div><div class="project-type" lang="en">BACHELOR · SYSTEM ADMINISTRATION · 2026</div>
+        <h3 lang="fr">Annuaire Active Directory et automatisation</h3><h3 lang="en">Active Directory and automation</h3>
+        <p lang="fr">Projet en équipe de trois : mise en place d'un annuaire Active Directory pour le scénario MédiSud et automatisation des tâches d'administration par scripts.</p>
+        <p lang="en">Team project of three: setting up an Active Directory domain for the MédiSud scenario and automating administration tasks with scripts.</p>
+        <div class="chips"><span>Active Directory</span><span>Windows Server</span><span>PowerShell</span></div>
+      </div>
+      <div class="project-arrow"></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.timeline-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}
+.timeline-cols h3.col{font:14px var(--mono);color:var(--violet);letter-spacing:.06em;margin:0 0 6px}
+.tl{border-top:1px solid var(--line);position:relative}
+.tl:before{content:"";position:absolute;top:-1px;left:0;width:140px;height:1px;background:var(--cyan)}
+.tl-item{display:grid;grid-template-columns:12px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tl-dot{width:8px;height:8px;margin-top:7px;border-radius:50%;background:#3a4a70}
+.tl-item.now .tl-dot{background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.tl-date{font:13px var(--mono);color:var(--cyan);white-space:nowrap}
+.tl-item h4{margin:6px 0 4px;font-size:18px;letter-spacing:-.01em}
+.tl-item p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.tag-now{display:inline-block;margin-left:10px;font:12px var(--mono);color:var(--green);border:1px solid rgba(117,239,194,.3);padding:3px 7px}
+@media(max-width:860px){.timeline-cols{grid-template-columns:1fr;gap:44px}}
+</style>
+<section class="section-shell content-section" id="parcours">
+  <div class="section-heading reveal">
+    <p class="eyebrow"><span lang="fr">Parcours</span><span lang="en">Background</span></p>
+    <h2 lang="fr">Formation & <span class="gradient-text">expérience.</span></h2>
+    <h2 lang="en">Education & <span class="gradient-text">experience.</span></h2>
+  </div>
+  <div class="timeline-cols">
+    <div class="reveal">
+      <h3 class="col" lang="fr">FORMATION</h3><h3 class="col" lang="en">EDUCATION</h3>
+      <div class="tl" id="tl-edu"></div>
+    </div>
+    <div class="reveal">
+      <h3 class="col" lang="fr">EXPÉRIENCE</h3><h3 class="col" lang="en">EXPERIENCE</h3>
+      <div class="tl" id="tl-exp"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact-section{margin-top:110px;border-top:1px solid var(--line);background:radial-gradient(ellipse at 80% 60%,rgba(95,99,197,.16),transparent 45%),#0b1020}
+.contact-inner{padding-top:100px;padding-bottom:100px}
+.contact-inner h2{font-size:clamp(40px,6.5vw,74px)}
+.contact-inner>p{color:var(--muted);font-size:17px;max-width:560px;line-height:1.7}
+.contact-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:40px}
+.contact-item{border:1px solid var(--line);padding:20px;background:rgba(16,22,41,.6)}
+.contact-item span{display:block;font:13px var(--mono);color:#8b97b3;margin-bottom:8px}
+.contact-item a,.contact-item b{font:500 16px var(--sans);color:var(--text);overflow-wrap:anywhere;text-decoration:none}
+.contact-item a:hover{color:var(--cyan)}
+.copy{margin-top:12px;background:none;border:1px solid var(--line);color:var(--muted);font:13px var(--mono);padding:9px 12px;min-height:40px;cursor:pointer}
+.copy:hover{color:var(--cyan);border-color:var(--cyan)}
+@media(max-width:760px){.contact-list{grid-template-columns:1fr}}
+.site-footer{min-height:75px;padding:20px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);font:13px var(--mono);color:#7d89a5}
+.site-footer a{color:#9aa6c1;text-decoration:none}.site-footer a:hover{color:var(--cyan)}
+</style>
+<section class="contact-section" id="contact">
+  <div class="section-shell contact-inner reveal">
+    <p class="eyebrow"><span lang="fr">Prenons contact</span><span lang="en">Get in touch</span></p>
+    <h2 lang="fr">Une alternance,<br>un stage, une <span class="gradient-text">idée ?</span></h2>
+    <h2 lang="en">A work-study role,<br>an internship, an <span class="gradient-text">idea?</span></h2>
+    <p lang="fr">Je serai ravi d'échanger avec vous sur vos projets DevOps, Cloud ou infrastructure.</p>
+    <p lang="en">I would be glad to talk about your DevOps, Cloud or infrastructure projects.</p>
+    <div class="contact-list">
+      <div class="contact-item"><span>E-MAIL</span><a href="mailto:sedjarietudiant@gmail.com">sedjarietudiant@gmail.com</a><br><button class="copy" type="button" data-copy="sedjarietudiant@gmail.com"><span lang="fr">Copier l'adresse</span><span lang="en">Copy address</span></button></div>
+      <div class="contact-item"><span>LINKEDIN</span><a href="https://www.linkedin.com/in/oussama-sedjari-916925135" target="_blank" rel="noreferrer">oussama-sedjari ↗</a></div>
+      <div class="contact-item"><span>GITHUB</span><a href="https://github.com/sedjarietudiant-lab" target="_blank" rel="noreferrer">sedjarietudiant-lab ↗</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><span>© 2026 · OUSSAMA SEDJARI</span><a href="#accueil"><span lang="fr">Retour en haut ↑</span><span lang="en">Back to top ↑</span></a><span>Île-de-France, France</span></footer>
+
+<script>
+{
+const edu=[
+ {now:1,d:"2026 — 2027",fr:["Bachelor Sciences des systèmes numériques","CCCLX, l'école IT à 360° · 3ᵉ année, en cours"],en:["Bachelor in Digital Systems Sciences","CCCLX · 3rd year, in progress"]},
+ {d:"2022 — 2023",fr:["Licence professionnelle Full Stack & DevOps","Université Hassan II, Faculté des Sciences Aïn Chock, Casablanca"],en:["Professional Bachelor's in Full Stack & DevOps","Hassan II University, Faculty of Sciences Aïn Chock, Casablanca"]},
+ {d:"2019 — 2021",fr:["Cycle d'ingénieur — Génie Réseaux et Télécommunications","École Nationale des Sciences Appliquées (ENSA), Safi"],en:["Engineering programme — Networks & Telecommunications","National School of Applied Sciences (ENSA), Safi"]},
+ {d:"2017 — 2019",fr:["Classes préparatoires, filière PSI","Lycée Mohamed V, Casablanca · admis au Concours National Commun 2019"],en:["Preparatory classes for engineering schools (PSI)","Lycée Mohamed V, Casablanca · passed the 2019 national engineering entrance exam"]},
+ {d:"2017",fr:["Baccalauréat Sciences expérimentales","Casablanca · mention Très Bien"],en:["Baccalaureate in Experimental Sciences","Casablanca · highest honours"]}
+];
+const exp=[
+ {d:"02/2024 — 10/2026",fr:["Conseiller client front office — Orange Business","Foundever, Casablanca · conseil et vente auprès des TPE/PME : forfaits, fibre, smartphones, cartes SIM M2M, signature électronique des contrats. Régulièrement parmi les premiers des challenges commerciaux."],en:["Front-office customer advisor — Orange Business","Foundever, Casablanca · advice and sales for small businesses: mobile plans, fibre, smartphones, M2M SIM cards, e-signed contracts. Regularly among the top performers in sales challenges."]},
+ {d:"2023 — 2024",fr:["Téléconseiller — vente B2B e-commerce","Outsourcia, Casablanca · commercialisation d'un site e-commerce d'habillement"],en:["Sales advisor — B2B e-commerce","Outsourcia, Casablanca · sales for a clothing e-commerce website"]},
+ {d:"05 — 07/2023",fr:["Développeur Full Stack — stage","LUCEOM, Casablanca · site d'un courtier en assurance (Laravel, React, MySQL)"],en:["Full Stack Developer — internship","LUCEOM, Casablanca · insurance broker website (Laravel, React, MySQL)"]},
+ {d:"2022 — 2023",fr:["Téléconseiller — énergies renouvelables","Global Service, Casablanca"],en:["Customer advisor — renewable energy","Global Service, Casablanca"]},
+ {d:"2021 — 2022",fr:["Téléconseiller — mutuelle et assurance santé","Comparez et Assurez, Casablanca"],en:["Customer advisor — health insurance","Comparez et Assurez, Casablanca"]},
+ {d:"08/2021",fr:["Stage d'observation — service informatique","Casablanca · analyse des spécifications techniques et fonctionnelles du service IT"],en:["Observation internship — IT department","Casablanca · analysis of the IT department's technical and functional specifications"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const item=x=>`<div class="tl-item${x.now?" now":""}"><span class="tl-dot"></span><div><div class="tl-date">${esc(x.d)}${x.now?'<span class="tag-now" lang="fr">EN COURS</span><span class="tag-now" lang="en">CURRENT</span>':""}</div>`+
+ `<h4 lang="fr">${esc(x.fr[0])}</h4><h4 lang="en">${esc(x.en[0])}</h4><p lang="fr">${esc(x.fr[1])}</p><p lang="en">${esc(x.en[1])}</p></div></div>`;
+document.getElementById("tl-edu").innerHTML=edu.map(item).join("");
+document.getElementById("tl-exp").innerHTML=exp.map(item).join("");
+
+const root=document.documentElement;
+const setLang=l=>{root.dataset.lang=l;root.lang=l;document.querySelectorAll("[data-set-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.setLang===l)));try{localStorage.setItem("os-lang",l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem("os-lang")}catch(e){}
+setLang(saved==="en"?"en":"fr");
+document.querySelectorAll("[data-set-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.setLang)));
+
+const menuButton=document.querySelector(".menu-toggle"),nav=document.getElementById("nav");
+menuButton.addEventListener("click",()=>{const o=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(o))});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}));
+
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+ const fr=b.querySelector('[lang=fr]'),en=b.querySelector('[lang=en]');
+ try{await navigator.clipboard.writeText(b.dataset.copy);fr.textContent="Copiée ✓";en.textContent="Copied ✓"}catch(e){fr.textContent="Sélectionnez l'adresse";en.textContent="Select the address"}
+ setTimeout(()=>{fr.textContent="Copier l'adresse";en.textContent="Copy address"},2200);
+}));
+
+const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObs.observe(el));
+}
+</script>
+</body>
+</html>
